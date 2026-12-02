@@ -11,8 +11,11 @@ on:
       - "docs/**"
       - "src/**"
       - "static/**"
-      - "docusaurus.config.js"
-      - "sidebars.js"
+      - "docusaurus.config.ts"
+      - "sidebars.ts"
+      - "remoteFetch.ts"
+      - "package.json"
+      - "package-lock.json"
 
 concurrency: preview-${{ github.ref }}
 
