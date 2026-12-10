@@ -37,3 +37,17 @@ It asks before every change.
 ## 🧠 Opus 5.5
 
 [Getting the most out of Opus 5.5](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/). It always thinks deeply, so you don't need to ask it to "think hard".
+
+## 🔀 Sessions
+
+- `/fork`: branches the current session so you can handle another task without losing its context. An alternative to `/handoff` from the mattpocock skills. [Video](https://x.com/ClaudeDevs/status/2121375311183163778), shared in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ) on 2026-11-16.
+- `/rc` (Remote Control): watch and drive a Claude Code session that runs on your PC from your phone or claude.ai/code. Available since 2026-10-11.
+- **Working on two PCs** (from "Claude Code Across Two PCs", shared in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ) on 2026-11-22). A session's history stays on the PC that ran it:
+  - **Default, Git handoff:** commit and push a work-in-progress branch, ask Claude to write a `HANDOFF.md` note, and start a fresh session on the other PC that reads it.
+  - **Same live session:** `/rc`, if the office PC stays on.
+  - **Cloud session** (`claude --cloud`): only for work you start in the cloud, when the office PC will be off.
+  - Don't copy `~/.claude` between PCs. It isn't supported.
+
+## 📊 Usage widget
+
+[token-monitor](https://github.com/Javis603/token-monitor) shows your Claude usage in a small widget in a corner of the screen. Shared in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ) on 2026-10-21.

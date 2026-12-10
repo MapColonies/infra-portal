@@ -9,6 +9,9 @@ toc_min_heading_level: 2
 toc_max_heading_level: 5
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # ⚙️ MapColonies Org Setup
 
 All org-level configuration (settings, skills, MCP wiring) is in the [MapColonies/LLM-configuration](https://github.com/MapColonies/LLM-configuration) repo.
@@ -30,39 +33,61 @@ To get updates, run `git pull` and re-run the relevant script. All scripts are i
 
 ## 📈 Claude Code Metrics (mandatory for everyone)
 
-Measures how much Claude Code helps and speeds up our work. Requires `jq` and the VPN.
+Measures how much Claude Code helps and speeds up our work. Requires the VPN.
+
+<Tabs>
+  <TabItem value="unix" label="Linux / macOS / WSL" default>
+
+Needs `jq`:
 
 ```bash
 ./claude/apply-settings.sh
 ```
 
-- Restart any open Claude sessions afterwards so the settings take effect.
+  </TabItem>
+  <TabItem value="windows" label="Windows">
+
+For native Claude Code (PowerShell, cmd, VS Code, desktop app). No `jq` needed. Open PowerShell in the repo folder and run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\claude\apply-settings-windows.ps1
+```
+
+It should end with "Settings applied successfully".
+
+  </TabItem>
+</Tabs>
+
+- **Windows users who set up metrics before 2026-11-22:** run `git pull` and then the Windows script. It fixes metrics on Windows machines.
+- **WSL:** run `./claude/apply-settings.sh` inside WSL and answer `y` when it asks "Configure Claude Code on Windows too?". **Git Bash:** `./claude/apply-settings.sh` runs the Windows script for you.
+- **"Running scripts is disabled"** or a policy error: your machine's Group Policy blocks scripts. Ask in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ).
+- Restart afterwards so the settings take effect: Claude Code, VS Code and the Claude desktop app (also quit it from the system tray).
 - Keep the VPN on while working.
 
 :::info 🔐 Privacy
 Only technical metrics are collected (timings, token volume, errors). **Prompts, code and file contents are never collected.** The script keeps your personal settings and backs them up.
 :::
 
-## 📋 Atlassian MCP (read)
+## 📋 Atlassian MCP: Jira and Confluence {#atlassian}
 
 ```bash
-./mcp/atlassian/connect.sh
+./mcp/atlassian/connect-write.sh
 ```
 
-Restart Claude Code afterwards. See [Atlassian MCP: Jira and Confluence (read)](../../knowledge-base/ai/mcp-servers.mdx#atlassian-read) for what it does and example prompts.
+Needs `python3` and the VPN. The script registers the server, removes the old read server if you have it, and adds the usage conventions to your `~/.claude/CLAUDE.md`. Restart Claude Code afterwards, and re-run it after a `git pull`.
 
-## ✍️ Atlassian MCP with write access (pilot) {#atlassian-write}
+See [Atlassian MCP: Jira and Confluence](../../knowledge-base/ai/mcp-servers.mdx#atlassian) for what it does and example prompts.
+
+## 🎫 Planning and publishing tickets {#publish-tickets}
+
+The `publish-tickets` skill publishes tickets to Jira through the [Atlassian MCP](#atlassian).
 
 ```bash
-./claude/install-skills.sh           # installs the publish-tickets skill
-./mcp/atlassian/connect-write.sh     # connects the write-enabled MCP
+./claude/install-skills.sh # installs the publish-tickets skill
 ```
 
-:::warning
-Writes are attributed to a **shared service account**, so confirm before writing.
-:::
-
-See [Atlassian MCP with write access](../../knowledge-base/ai/mcp-servers.mdx#atlassian-write) for the recommended flow.
+**Recommended flow:** use `/to-tickets` to break the work into tasks _locally_ (in a doc or in the conversation), review them, and then publish them with `/publish-tickets`.
+Please share feedback about what works and what should improve in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ).
 
 ## 🗺️ MapColonies skills {#mapcolonies-skills}
 
