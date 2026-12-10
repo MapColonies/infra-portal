@@ -9,8 +9,10 @@ on:
       - "static/**"
       - "blog/**"
       - "docusaurus.config.ts"
-      - "sidebars.js"
+      - "sidebars.ts"
       - "remoteFetch.ts"
+      - "package.json"
+      - "package-lock.json"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
