@@ -1,0 +1,74 @@
+---
+id: llm-gateway
+title: 'LLM Gateway: Laguna'
+sidebar_label: LLM Gateway
+sidebar_class_name: ai-guides
+sidebar_position: 4
+slug: /guides/ai/llm-gateway
+toc_min_heading_level: 2
+toc_max_heading_level: 5
+---
+
+# 🔑 LLM Gateway: Laguna
+
+An OpenAI-compatible gateway on the Development Network that gives you a personal API key for coding and research work. Portal and API docs: the AI Endpoints portal on the Development Network (sign in with your Microsoft account).
+
+- **Model:** `laguna-s-2.1` (aliases `laguna-s`, `laguna`): poolside Laguna-S 2.1, a 118B-A8B mixture-of-experts model for agentic coding and reasoning. The context window is 131,072 tokens as deployed (1M native). More models are planned.
+- **Limit:** 30M tokens per user per day by default, reset at midnight UTC. See your usage on the dashboard.
+- **Base URL:** shown in the portal (referred to as `<GATEWAY_URL>` below), with `/v1/chat/completions`, `/v1/responses` and `/v1/models`. It speaks the OpenAI API only, so tools that need the Anthropic API (such as Claude Code) can't point at it directly.
+- **Support:** Service Desk, 5-4050.
+
+## 🗝️ Get a key
+
+1. Sign in to the AI Endpoints portal.
+2. On the Dashboard, under _API Tokens_, click **New Token** and give it a name.
+3. Copy the key (it starts with `llm_`) right away: it's shown only once. Keys are valid for 30 days.
+
+Send it as `Authorization: Bearer llm_...`. Keep it in an environment variable and never commit it.
+
+## 🧩 Use it in GitHub Copilot (VS Code)
+
+Add a custom model to VS Code's `chatLanguageModels.json`. Create the file if it doesn't exist. If it already has entries, add the object to the array.
+
+- Linux: `~/.config/Code/User/chatLanguageModels.json`
+- macOS: `~/Library/Application Support/Code/User/chatLanguageModels.json`
+- Windows: `%APPDATA%\Code\User\chatLanguageModels.json`
+
+```json
+[
+  {
+    "name": "Custom Models",
+    "vendor": "customendpoint",
+    "apiKey": "<YOUR_API_KEY>",
+    "apiType": "chat-completions",
+    "models": [
+      {
+        "id": "laguna-s-2.1",
+        "name": "Laguna-S 2.1",
+        "url": "<GATEWAY_URL>/v1/chat/completions",
+        "toolCalling": true,
+        "vision": false,
+        "contextWindow": 131072,
+        "maxOutputTokens": 16000,
+        "thinking": true,
+        "requestHeaders": {
+          "Authorization": "Bearer <YOUR_API_KEY>"
+        }
+      }
+    ]
+  }
+]
+```
+
+Replace `<GATEWAY_URL>` with the gateway base URL, and both `<YOUR_API_KEY>` values with your key: the gateway only reads the `Authorization` header. Keep `contextWindow` at 131072. Then run _Developer: Reload Window_, open Copilot Chat and pick **Laguna-S 2.1** in the model picker. The portal's _GitHub Copilot_ button shows the same steps.
+
+## 🧪 Quick test and TLS errors
+
+```bash
+curl <GATEWAY_URL>/v1/chat/completions \
+  -H "Authorization: Bearer $LAGUNA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "laguna-s-2.1", "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+If you get SSL certificate errors, the gateway uses the organization's internal CA. Export the root CA from your browser (lock icon → certificate chain) as a `.pem` file and point your tools at it: `CURL_CA_BUNDLE` for curl, `REQUESTS_CA_BUNDLE` for Python, `NODE_EXTRA_CA_CERTS` for Node.js.

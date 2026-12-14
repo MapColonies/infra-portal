@@ -1,0 +1,58 @@
+---
+id: mcp-servers
+title: MCP Servers
+sidebar_label: MCP Servers
+sidebar_class_name: ai
+sidebar_position: 1
+slug: /knowledge-base/ai/mcp-servers
+toc_min_heading_level: 2
+toc_max_heading_level: 5
+---
+
+# 🔌 MCP Servers
+
+MCP (Model Context Protocol) servers give Claude access to our tools and data, so you don't have to copy and paste it into the conversation.
+
+:::tip
+To connect the MapColonies MCP servers, follow the [MapColonies Org Setup](../../guides/ai/org-setup.mdx) guide.
+:::
+
+## 📋 Atlassian MCP: Jira and Confluence {#atlassian}
+
+Lets Claude read and write MapColonies Jira (MAPCO project) and Confluence (MAPConflicResolution and AUT spaces), so you don't have to copy and paste tickets into Claude. This is the main Atlassian server (`atlassian-write`).
+To connect it, see [Atlassian MCP](../../guides/ai/org-setup.mdx#atlassian) in the Org Setup guide.
+
+Example prompts:
+
+- `hi Claude, /grill-me about issue MAPCO-1234`
+- `MAPCO-1234 has a lot of sub-tasks under it, how should I approach it?`
+- `Can you explain the raster-ingestion architecture? You may examine Confluence documents.`
+- `Create a Task under epic MAPCO-1234 for adding a health check to the exporter`
+
+It can create, update, comment on, link and transition Jira issues, and create, update, comment on and label Confluence pages. It can't delete anything.
+
+:::warning
+Writes are recorded under a **shared service account**, so Claude confirms before each write.
+:::
+
+Conventions are in `claude/atlassian-write-conventions.md` in the [LLM-configuration](https://github.com/MapColonies/LLM-configuration) repo. For example, display names are surname-first and unbounded JQL is rejected.
+
+:::note
+The read-only server (`./mcp/atlassian/connect.sh`, named `atlassian`) is the old one. Don't run both scripts: `connect-write.sh` replaces it.
+:::
+
+To plan and publish tickets through this server, see [Planning and publishing tickets](../../guides/ai/org-setup.mdx#publish-tickets).
+
+## 🐘 Postgres (read-only)
+
+Ask questions about the data in plain language instead of writing complex queries in pgAdmin.
+Guide: [Giving Claude Read-Only Access to a Postgres Database](https://mapcolonies.atlassian.net/wiki/spaces/MAPConflicResolution/pages/3401416734/Giving+Claude+Read-Only+Access+to+a+Postgres+Database).
+
+## 🗺️ QGIS
+
+Run geographic conversions and edits in plain language, for example shapefile to GeoJSON, filtering a layer or rendering a map: [nkarasiak/qgis-mcp](https://github.com/nkarasiak/qgis-mcp). Example prompt in [#ai-news](https://mapcolonies.slack.com/archives/C0B941EJ4KZ) on 2026-10-13.
+
+## 📊 Grafana
+
+Build and modify Grafana dashboards using natural language.
+See [Adding Grafana MCP to an LLM](../../guides/monitoring/grafana.mdx#adding-grafana-mcp-to-an-llm).
