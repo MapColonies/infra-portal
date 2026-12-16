@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkinfra_portal=self.webpackChunkinfra_portal||[]).push([[7472],{55513:e=>{e.exports=JSON.parse('{"title":"Recent posts","items":[]}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkinfra_portal=self.webpackChunkinfra_portal||[]).push([[8090],{23282:a=>{a.exports=JSON.parse('{"metadata":{"permalink":"/infra-portal/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
