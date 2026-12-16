@@ -379,7 +379,8 @@ async function cloneGithubRepo(tempDir: string, source: { repo: string; branch: 
   if (pnpm) {
     await $({ cwd: destDir })`pnpm install --loglevel error`;
   } else {
-    await $({ cwd: destDir })`npm ci --ignore-scripts --loglevel error --omit=""`;
+    // These clones only feed typedoc, so a dependency's engines range must not block the portal's Node version.
+    await $({ cwd: destDir })`npm ci --ignore-scripts --engine-strict=false --loglevel error --omit=""`;
   }
   await $({ cwd: destDir })`npm run build`;
   return destDir;
